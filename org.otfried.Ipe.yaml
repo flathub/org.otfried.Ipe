@@ -110,10 +110,10 @@ modules:
         url: https://github.com/otfried/ipe/archive/refs/tags/v7.2.30.tar.gz
         sha256: 9228650edc48ad5deeab5d92272e242e906f90d292c90af132a3f20d9354735a
         x-checker-data:
-          type: anitya
-          project-id: 10261
-          stable-only: true
-          url-template: https://github.com/otfried/ipe/archive/refs/tags/v$version.tar.gz
+          type: json
+          url: https://api.github.com/repos/otfried/ipe/releases/latest
+          version-query: '.tag_name | sub("^v"; "")'
+          url-query: '"https://github.com/otfried/ipe/archive/refs/tags/" + .tag_name + ".tar.gz"'
       - type: file
         path: org.otfried.Ipe.metainfo.xml
       - type: file
