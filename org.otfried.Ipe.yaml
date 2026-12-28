@@ -1,6 +1,6 @@
 app-id: org.otfried.Ipe
 runtime: org.kde.Platform
-runtime-version: '6.10'
+runtime-version: '6.12'
 sdk: org.kde.Sdk
 command: ipe
 finish-args:
@@ -25,7 +25,7 @@ add-extensions:
     directory: texlive
     subdirectories: true
     autodelete: true
-    version: '25.08'
+    version: '26.08'
     no-autodownload: true
 
 modules:
@@ -92,8 +92,37 @@ modules:
           stable-only: true
           url-template: https://github.com/manisandro/qtspell/archive/refs/tags/$version.tar.gz
 
+  - name: qhull
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DBUILD_STATIC_LIBS:BOOL=OFF
+      - -DCMAKE_POLICY_VERSION_MINIMUM:STRING=3.5
+      - -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON
+    cleanup:
+      - /bin
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+      - /share
+    sources:
+      - type: archive
+        url: https://github.com/qhull/qhull/archive/refs/tags/v8.0.2.tar.gz
+        sha256: 8774e9a12c70b0180b95d6b0b563c5aa4bea8d5960c15e18ae3b6d2521d64f8b
+        x-checker-data:
+          type: anitya
+          project-id: 21736
+          stable-only: true
+          url-template: https://github.com/qhull/qhull/archive/refs/tags/v$version.tar.gz
+
   - name: ipe
     buildsystem: simple
+    build-options:
+      env:
+        IPEUI: QT
+        LUA_PACKAGE: lua5.4
+        IPE_SPELLCHECK: '1'
+        IPEQVORONOI: '1'
+        QHULL_CFLAGS: -I/app/include/libqhull_r
     license-files:
       - README.md
       - doc/gpl.txt
@@ -107,8 +136,8 @@ modules:
       - install -Dm0644 artwork/ipe.iconset/icon_512x512.png $FLATPAK_DEST/share/icons/hicolor/512x512/apps/$FLATPAK_ID.png
     sources:
       - type: archive
-        url: https://github.com/otfried/ipe/archive/refs/tags/v7.2.30.tar.gz
-        sha256: 9228650edc48ad5deeab5d92272e242e906f90d292c90af132a3f20d9354735a
+        url: https://github.com/otfried/ipe/archive/refs/tags/7.3.2.tar.gz
+        sha256: abf53a65d9a7006b43e0fa22ff56ab732041ea3f60200a82ed5398ca70421c75
         x-checker-data:
           type: json
           url: https://api.github.com/repos/otfried/ipe/releases/latest
